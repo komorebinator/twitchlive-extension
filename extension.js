@@ -83,7 +83,7 @@ const ExtensionLayout = GObject.registerClass(
 
       this._box = new St.BoxLayout();
       this.add_child(this._box);
-      this.icon = new St.Icon({ gicon: Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive.svg"),
+      this.icon = new St.Icon({ gicon: Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive-symbolic.svg"),
                               style_class: 'system-status-icon' });
       this._box.add_child(this.icon);
 
@@ -351,12 +351,12 @@ const ExtensionLayout = GObject.registerClass(
     interval() {
       let _online = this.online;
       if (_online.length > 0) {
-        this.icon.set_gicon(Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive_on.svg"));
+        this.icon.set_gicon(Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive_on-symbolic.svg"));
         this.streamertext.interval();
         this.streamertext.box.show();
       }
       else {
-        this.icon.set_gicon(Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive_off.svg"));
+        this.icon.set_gicon(Gio.icon_new_for_string(this.path + "/livestreamer-icons/twitchlive_off-symbolic.svg"));
         this.streamertext.box.hide();
       }
       return true;
