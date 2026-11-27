@@ -38,7 +38,7 @@
 		<description></description>
     </key>
     <key type="s" name="topbarmode">
-		<default>'all-icons'</default>
+		<default>'count-only'</default>
 		<summary>Indicator display setting</summary>
 		<description>empty, text-only, icon-only, count-only, all-icons</description>
     </key>
