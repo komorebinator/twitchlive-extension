@@ -373,17 +373,25 @@ function max_size_info(size_info1, size_info2) {
   ];
 }
 
+// The width a label asks for. Not its allocation's: the items are measured as the menu
+// opens, before they have been allocated, and since GNOME 51 an actor never allocated
+// has an empty allocation box, whose width is -Infinity, which set_width then spreads
+// through the whole menu.
+function natural_width(actor) {
+  return actor.get_preferred_width(-1)[1];
+}
+
 function get_size_info(item) {
   return [
-    item._layout.name.get_allocation_box().get_width(),
-    item._layout.game.get_allocation_box().get_width(),
-    item._layout.viewer_count.get_allocation_box().get_width(),
-    item._layout.uptime ? item._layout.uptime.get_allocation_box().get_width() : 0
+    natural_width(item._layout.name),
+    natural_width(item._layout.game),
+    natural_width(item._layout.viewer_count),
+    item._layout.uptime ? natural_width(item._layout.uptime) : 0
   ];
 }
 
 function apply_size_info(item, size_info) {
-  let viewer_count_size_diff = size_info[2] - item._layout.viewer_count.get_allocation_box().get_width();
+  let viewer_count_size_diff = size_info[2] - natural_width(item._layout.viewer_count);
   item._layout.name.set_width(size_info[0]);
   item._layout.game.set_width(size_info[1] + viewer_count_size_diff);
   item._layout.viewer_count.set_width(size_info[2] - viewer_count_size_diff);
